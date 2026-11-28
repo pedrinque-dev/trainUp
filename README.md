@@ -326,7 +326,8 @@ O workflow [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) executa em p
 | Backlog do Produto (Concluídos, Retirados e Futuros) | [`docs/BACKLOG.md`](./docs/BACKLOG.md) |
 | Registro de Mudanças e Decisões (Changelog) | [`CHANGELOG.md`](./CHANGELOG.md) |
 | Atas de Reunião da Equipe | [`docs/ATAS.md`](./docs/ATAS.md) |
-| Especificação de Requisitos de Software (ERS v2.2) | [`docs/TrainUp_ERS_v2_2.pdf`](./docs/TrainUp_ERS_v2_2.pdf) |
+| Especificação de Requisitos de Software (ERS v3.0) | [`docs/TrainUp_ERS_v3_0.pdf`](./docs/TrainUp_ERS_v3_0.pdf) |
+| ERS v2.2 (Sprint 2 — histórico) | [`docs/historico/TrainUp_ERS_v2_2.pdf`](./docs/historico/TrainUp_ERS_v2_2.pdf) |
 | ERS v1.0 (Sprint 1 — histórico) | [`docs/historico/TrainUp_ERS_v1_0.pdf`](./docs/historico/TrainUp_ERS_v1_0.pdf) |
 | Documentação da API (Swagger/OpenAPI exportado e prints) | [`docs/api/`](./docs/api) |
 | Diagramas UML e DER | [`docs/diagramas/`](./docs/diagramas) |
@@ -365,8 +366,8 @@ trainUp/
 │   ├── RELATORIO_TESTES.md   # resultados reais, rastreabilidade e checklists
 │   ├── BACKLOG.md            # concluídos, retirados e evolução futura
 │   ├── ATAS.md               # atas de reunião da equipe
-│   ├── TrainUp_ERS_v2_2.pdf  # especificação de requisitos
-│   ├── historico/            # ERS v1.0 (Sprint 1)
+│   ├── TrainUp_ERS_v3_0.pdf  # especificação de requisitos (v3.0)
+│   ├── historico/            # versões anteriores da ERS (v1.0 e v2.2)
 │   ├── api/                  # Swagger: prints e openapi.json (40 rotas)
 │   ├── diagramas/            # casos de uso, classes, DER, sequência
 │   ├── evidencias/           # testes, cobertura, instalação, banco, prints e nuvem/

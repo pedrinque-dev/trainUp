@@ -85,7 +85,7 @@ python docs/evidencias/coletar_evidencias_api.py http://localhost
 
 ## 3. Rastreabilidade por requisito (RF / RN / RNF → Casos de teste)
 
-Os identificadores `CT001` a `CT046` correspondem aos casos definidos na **seção 7.1 da ERS v2.2** (`docs/TrainUp_ERS_v2_2.pdf`). Os casos `CT047` a `CT051` registram os novos testes automatizados adicionados na Sprint 3 para os débitos técnicos `TD01` a `TD05`.
+Os identificadores `CT001` a `CT046` correspondem aos casos definidos na **seção 7.1 da ERS** ([`docs/TrainUp_ERS_v3_0.pdf`](./TrainUp_ERS_v3_0.pdf); versão histórica da Sprint 2 em [`docs/historico/TrainUp_ERS_v2_2.pdf`](./historico/TrainUp_ERS_v2_2.pdf)). Os casos `CT047` a `CT051` registram os novos testes automatizados adicionados na Sprint 3 para os débitos técnicos `TD01` a `TD05`.
 
 ### 3.1 Requisitos Funcionais e Regras de Negócio (`CT001`–`CT035` e `CT047`–`CT051`)
 
