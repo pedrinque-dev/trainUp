@@ -323,6 +323,7 @@ O workflow [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) executa em p
 | Manual de Instalação e Implantação (Local + AWS EC2) | [`docs/MANUAL_INSTALACAO.md`](./docs/MANUAL_INSTALACAO.md) |
 | Documentação do Banco de Dados (11 tabelas, DER, backup/reset) | [`docs/BANCO_DE_DADOS.md`](./docs/BANCO_DE_DADOS.md) |
 | Relatório de Testes e Rastreabilidade (`CT001`–`CT051`) | [`docs/RELATORIO_TESTES.md`](./docs/RELATORIO_TESTES.md) |
+| Matriz de Rastreabilidade por Unidade Curricular | [`docs/MATRIZ_RASTREABILIDADE_UCS.md`](./docs/MATRIZ_RASTREABILIDADE_UCS.md) |
 | Backlog do Produto (Concluídos, Retirados e Futuros) | [`docs/BACKLOG.md`](./docs/BACKLOG.md) |
 | Registro de Mudanças e Decisões (Changelog) | [`CHANGELOG.md`](./CHANGELOG.md) |
 | Atas de Reunião da Equipe | [`docs/ATAS.md`](./docs/ATAS.md) |
@@ -364,6 +365,7 @@ trainUp/
 │   ├── MANUAL_INSTALACAO.md  # guia passo a passo (Docker local + AWS EC2)
 │   ├── BANCO_DE_DADOS.md     # dicionário de dados, migrations, backup e reset
 │   ├── RELATORIO_TESTES.md   # resultados reais, rastreabilidade e checklists
+│   ├── MATRIZ_RASTREABILIDADE_UCS.md # integração das unidades curriculares
 │   ├── BACKLOG.md            # concluídos, retirados e evolução futura
 │   ├── ATAS.md               # atas de reunião da equipe
 │   ├── TrainUp_ERS_v3_0.pdf  # especificação de requisitos (v3.0)

@@ -1,6 +1,6 @@
 # Backlog do produto — TrainUp
 
-Backlog final da entrega **Sprint 3 / v1.0.0**. Situação atualizada em **28/11/2026** (referência base: ERS v2.2 e entregas da Sprint 3).
+Backlog final da entrega **Sprint 3 / v1.0.0**. Situação atualizada em **28/11/2026** (referência base: ERS v3.0 e entregas da Sprint 3).
 
 **Legenda de status:** ✅ Concluído · ⏳ Pendente da equipe/Mostra · ❌ Retirado · 💡 Futuro
 
@@ -88,8 +88,8 @@ Backlog final da entrega **Sprint 3 / v1.0.0**. Situação atualizada em **28/11
 | S3-03 | Manual de instalação e implantação local + AWS EC2 (`docs/MANUAL_INSTALACAO.md`) e guia de evidências em nuvem | Alta | ✅ | Portas confirmadas na EC2: `80` (`code-server`) e `81` (aplicação) |
 | S3-04 | `README.md` completo para entrega final (`v1.0.0`) | Média | ✅ | Atualizado com escopo, equipe, números reais e índice documental |
 | S3-07 | Backlog final, itens retirados, limitações e propostas de evolução (`docs/BACKLOG.md` e `CHANGELOG.md`) | Média | ✅ | Consolidado em 28/11/2026 |
-| S3-05 | Matriz de rastreabilidade final | Alta | ⏳ | Mantida por outros integrantes da equipe (não alterada nesta etapa) |
-| S3-06 | Atualização da ERS (v2.2 → v3.0) e revisão de diagramas | Alta | ⏳ | A cargo dos responsáveis pela ERS/diagramas com base nas mudanças da v1.0.0 |
+| S3-05 | Matriz de rastreabilidade final por Unidade Curricular (`docs/MATRIZ_RASTREABILIDADE_UCS.md`) | Alta | ✅ | Consolidada com evidências reais e lacunas transparentes em 28/11/2026 |
+| S3-06 | Atualização da ERS (v2.2 → v3.0: `docs/TrainUp_ERS_v3_0.pdf`) e revisão de diagramas | Alta | ✅ | ERS v3.0 entregue em `docs/` e v2.2 arquivada em `docs/historico/`; PNGs `01_casos_de_uso.png` e `05_seq_sessao_treino.png` ainda preservam arte da Sprint 2 |
 | S3-08 | Validação na EC2 (`docs/evidencias/nuvem/`), testes manuais de usabilidade/responsividade, vídeo de contingência e apresentação na Mostra de Projetos (07 a 11/12/2026) | Alta | ⏳ | Checklists prontos em `docs/RELATORIO_TESTES.md` e `docs/evidencias/nuvem/README.md` |
 | S3-09 | Evidências de participação individual | Alta | ⏳ | Registro individual de cada integrante para entrega final |
 
