@@ -1,66 +1,103 @@
 Projeto: frontend
 Comando: npm run test:coverage
-Início: 2026-10-23 00:51:21 -03:00
-Código de saída: 0
+Início: 2026-11-28 10:24:08 -03:00
 
 
 > trainup-frontend@0.3.0 test:coverage
 > vitest run --coverage --passWithNoTests
 
 
- RUN  v2.1.9 C:/Users/Pedro/projeto_integrador/trainUp/frontend
+ RUN  v2.1.9 C:/Users/Pedro/OneDrive/Desktop/trainUp-main/frontend
       Coverage enabled with v8
 
- ✓ src/services/api.test.js (10 tests) 99ms
- ✓ src/components/ui.test.jsx (15 tests) 1240ms
-   ✓ ProgressBar > calcula a porcentagem 384ms
- ✓ src/App.test.jsx (12 tests) 423ms
- ✓ src/AuthContext.test.jsx (5 tests) 85ms
- ✓ src/pages/Login.test.jsx (8 tests) 8426ms
-   ✓ Login > mostra a mensagem do servidor quando a senha está errada (CT045) 1542ms
-   ✓ Login > aluno autenticado vai para /aluno e a sessão fica salva 749ms
-   ✓ Login > personal autenticado vai para /personal 866ms
-   ✓ Login > desabilita o botão enquanto envia (evita envio duplo) 540ms
-   ✓ Login > cadastro de aluno envia convite em maiúsculas e depois faz login 1735ms
-   ✓ Login > exibe o erro de senha fraca vindo da validação do servidor 1379ms
-   ✓ Login > recuperação de senha: pede o token e depois a nova senha 1078ms
-   ✓ Login > voltar limpa a mensagem de erro 535ms
- ✓ src/lib/hooks.test.jsx (6 tests) 328ms
- ✓ src/components/Toast.test.jsx (3 tests) 1364ms
-   ✓ Toast > mostra a mensagem numa região acessível e some depois de 4,2 s 1165ms
- ✓ src/lib/format.test.js (5 tests) 78ms
+stderr | src/pages/Login.test.jsx > Login > mostra a mensagem do 
+servidor quando a senha está errada (CT045)
+No linha:1 caractere:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr... errada (CT045):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in 
+`React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, 
+see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the 
+`v7_relativeSplatPath` future flag to opt-in early. For more information, see 
+https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
- Test Files  8 passed (8)
-      Tests  64 passed (64)
-   Start at  00:51:31
-   Duration  23.68s (transform 976ms, setup 7.06s, collect 4.89s, tests 12.04s, environment 30.72s, prepare 2.94s)
+ ✓ src/components/ui.test.jsx (15 tests) 1862ms
+   ✓ ProgressBar > calcula a porcentagem 1051ms
+stderr | src/pages/personal/AlunoPerfil.test.jsx > AlunoPerfil (edição de aluno - TD02) > 
+abre o modal de edição e envia nome e objetivo via PUT /users/{id} sem alterar senha
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in 
+`React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, 
+see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the 
+`v7_relativeSplatPath` future flag to opt-in early. For more information, see 
+https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/pages/personal/AlunoPerfil.test.jsx (3 tests) 3311ms
+   ✓ AlunoPerfil (edição de aluno - TD02) > abre o modal de edição e envia nome e objetivo via PUT /users/{id} sem alterar senha 1668ms
+   ✓ AlunoPerfil (edição de aluno - TD02) > envia a nova senha quando preenchida no modal de edição 955ms
+   ✓ AlunoPerfil (edição de aluno - TD02) > exibe erro da API e mantém o modal aberto quando a validação falha 684ms
+ ✓ src/pages/Login.test.jsx (8 tests) 8888ms
+   ✓ Login > mostra a mensagem do servidor quando a senha está errada (CT045) 2039ms
+   ✓ Login > aluno autenticado vai para /aluno e a sessão fica salva 986ms
+   ✓ Login > personal autenticado vai para /personal 916ms
+   ✓ Login > desabilita o botão enquanto envia (evita envio duplo) 481ms
+   ✓ Login > cadastro de aluno envia convite em maiúsculas e depois faz login 1210ms
+   ✓ Login > exibe o erro de senha fraca vindo da validação do servidor 1294ms
+   ✓ Login > recuperação de senha: pede o token e depois a nova senha 1252ms
+   ✓ Login > voltar limpa a mensagem de erro 707ms
+stderr | src/pages/aluno/Treinar.test.jsx > Treinar > lista as fichas do dia e 
+inicia uma nova sessão quando não há sessão aberta
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in 
+`React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, 
+see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the 
+`v7_relativeSplatPath` future flag to opt-in early. For more information, see 
+https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/pages/aluno/Treinar.test.jsx (2 tests) 1855ms
+   ✓ Treinar > lista as fichas do dia e inicia uma nova sessão quando não há sessão aberta 1516ms
+   ✓ Treinar > retoma automaticamente a sessão aberta após recarregar a página preservando séries concluídas (TD01) 336ms
+ ✓ src/services/api.test.js (10 tests) 126ms
+stderr | src/App.test.jsx > rotas protegidas > visitante em / é mandado para o login
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in 
+`React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, 
+see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the 
+`v7_relativeSplatPath` future flag to opt-in early. For more information, see 
+https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/App.test.jsx (12 tests) 384ms
+ ✓ src/AuthContext.test.jsx (5 tests) 139ms
+ ✓ src/lib/hooks.test.jsx (6 tests) 368ms
+ ✓ src/components/Toast.test.jsx (3 tests) 635ms
+   ✓ Toast > mostra a mensagem numa região acessível e some depois de 4,2 s 466ms
+ ✓ src/lib/format.test.js (5 tests) 50ms
+
+ Test Files  10 passed (10)
+      Tests  69 passed (69)
+   Start at  10:24:11
+   Duration  40.26s (transform 1.52s, setup 11.50s, collect 11.30s, tests 17.62s, environment 58.15s, prepare 4.15s)
 
  % Coverage report from v8
 ------------------|---------|----------|---------|---------|-------------------
 File              | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 ------------------|---------|----------|---------|---------|-------------------
-All files         |   97.73 |    96.34 |   77.58 |   97.73 |                   
+All files         |   98.08 |    97.68 |   83.92 |   98.08 |                   
  src              |     100 |      100 |     100 |     100 |                   
   App.jsx         |     100 |      100 |     100 |     100 |                   
   AuthContext.jsx |     100 |      100 |     100 |     100 |                   
- src/components   |   98.59 |    93.02 |   94.11 |   98.59 |                   
+ src/components   |     100 |    98.03 |     100 |     100 |                   
   Toast.jsx       |     100 |      100 |     100 |     100 |                   
-  ui.jsx          |   98.29 |    90.62 |   93.33 |   98.29 | 5-6               
- src/lib          |   93.18 |      100 |   54.54 |   93.18 |                   
-  format.js       |   89.65 |      100 |      50 |   89.65 | 50-55             
+  ui.jsx          |     100 |     97.5 |     100 |     100 | 133               
+ src/lib          |    92.3 |      100 |      65 |    92.3 |                   
+  format.js       |   88.23 |      100 |   61.11 |   88.23 | 50-55             
   hooks.js        |     100 |      100 |     100 |     100 |                   
  src/pages        |   97.63 |    94.23 |      75 |   97.63 |                   
   Login.jsx       |   97.63 |    94.23 |      75 |   97.63 | 112-114           
  src/services     |     100 |      100 |     100 |     100 |                   
   api.js          |     100 |      100 |     100 |     100 |                   
 ------------------|---------|----------|---------|---------|-------------------
-
---- stderr ---
-stderr | src/pages/Login.test.jsx > Login > mostra a mensagem do servidor quando a senha está errada (CT045)
-⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
-⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
-
-stderr | src/App.test.jsx > rotas protegidas > visitante em / é mandado para o login
-⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
-⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
-

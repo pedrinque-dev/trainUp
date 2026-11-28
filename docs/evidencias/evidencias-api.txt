@@ -1,20 +1,25 @@
-Coleta em 24/10/2026 21:43 contra http://localhost:8000/api/v1
+Coleta em 28/11/2026 10:56 contra http://localhost/api/v1 (Docker Compose: Nginx + FastAPI + PostgreSQL 16, SEED_DEMO=true)
 
 == RNF03 — tempo de resposta de GET /analytics/evolution (limite: 3 s) ==
-  chamada 1: HTTP 200, 8 exercícios, 128 pontos, 51.5 ms
-  chamada 2: HTTP 200, 8 exercícios, 128 pontos, 13.1 ms
-  chamada 3: HTTP 200, 8 exercícios, 128 pontos, 9.1 ms
-  chamada 4: HTTP 200, 8 exercícios, 128 pontos, 9.1 ms
-  chamada 5: HTTP 200, 8 exercícios, 128 pontos, 9.6 ms
-  média 18.5 ms | máximo 51.5 ms | resultado: APROVADO
+  chamada 1: HTTP 200, 8 exercícios, 128 pontos, 109.1 ms
+  chamada 2: HTTP 200, 8 exercícios, 128 pontos, 50.6 ms
+  chamada 3: HTTP 200, 8 exercícios, 128 pontos, 26.6 ms
+  chamada 4: HTTP 200, 8 exercícios, 128 pontos, 23.5 ms
+  chamada 5: HTTP 200, 8 exercícios, 128 pontos, 23.6 ms
+  média 46.7 ms | máximo 109.1 ms | resultado: APROVADO
 
 == RNF08 — ciclo da catraca (limite: 1 s por ciclo) ==
   cenário valida       granted=True  motivo=None                             cycle_ms=0
   cenário invalida     granted=False motivo=credencial não reconhecida       cycle_ms=0
   cenário sem_aula     granted=False motivo=sem agendamento para este aluno  cycle_ms=0
-  cenário fora_janela  granted=False motivo=fora da janela: cedo demais (libera às 21:28) cycle_ms=0
+  cenário fora_janela  granted=False motivo=fora da janela: cedo demais (libera às 13:41) cycle_ms=0
   cenário dupla        granted=True  motivo=None                             cycle_ms=0
-  cenário dupla        granted=False motivo=check-in já realizado para esta aula (anti-fraude) cycle_ms=1
+  cenário dupla        granted=False motivo=check-in já realizado para esta aula (anti-fraude) cycle_ms=2
   check-in real      granted=True transições=['VALIDANDO', 'LIBERADA', 'AGUARDANDO_PASSAGEM']
-                     cycle_ms=0 | tempo total da requisição 12.1 ms
-  ciclos medidos: 7 | máximo 1 ms | resultado: APROVADO
+                     cycle_ms=0 | tempo total da requisição 105.5 ms
+  ciclos medidos: 7 | máximo 2 ms | resultado: APROVADO
+
+---
+Histórico anterior (Sprint 2 — 24/10/2026 21:43 contra http://localhost:8000/api/v1 em SQLite):
+  RNF03: média 18.5 ms | máximo 51.5 ms (5 chamadas) — APROVADO
+  RNF08: 7 ciclos medidos | máximo 1 ms (requisição real 12.1 ms) — APROVADO
