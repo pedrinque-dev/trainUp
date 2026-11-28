@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { AlertTriangle, ArrowLeft, Dumbbell, Plus, Trash2 } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Dumbbell, Pencil, Plus, Trash2 } from "lucide-react";
 import { LoadChart } from "../../components/charts";
 import ReportView from "../../components/ReportView";
 import { useToast } from "../../components/Toast";
-import { Badge, Card, EmptyState, ErrorState, PageHeader, SkeletonList, Tabs } from "../../components/ui";
+import { Badge, Card, EmptyState, ErrorState, Field, Modal, PageHeader, SkeletonList, Tabs } from "../../components/ui";
 import { initials, num } from "../../lib/format";
 import { useFetch } from "../../lib/hooks";
 import api, { errMsg, GOALS, WEEK } from "../../services/api";
@@ -15,6 +15,8 @@ export default function AlunoPerfil() {
   const toast = useToast();
   const [tab, setTab] = useState("fichas");
   const [sel, setSel] = useState(0);
+  const [edit, setEdit] = useState(null);
+  const [saving, setSaving] = useState(false);
 
   const { data, loading, error, reload } = useFetch(async () => {
     const [u, w, e, s] = await Promise.all([
@@ -23,6 +25,19 @@ export default function AlunoPerfil() {
     ]);
     return { aluno: u.data, workouts: w.data, evo: e.data, alerts: s.data };
   }, [id]);
+
+  async function saveEdit(e) {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      const body = { name: edit.name.trim(), goal: edit.goal || null };
+      if (edit.password) body.password = edit.password;
+      await api.put(`/users/${id}`, body);
+      toast("Dados do aluno atualizados");
+      setEdit(null);
+      reload(true);
+    } catch (err) { toast(errMsg(err), "error"); } finally { setSaving(false); }
+  }
 
   async function remove() {
     if (!window.confirm(`Remover ${data.aluno.name}? Treinos, histórico e aulas serão apagados.`)) return;
@@ -40,7 +55,7 @@ export default function AlunoPerfil() {
       <PageHeader
         title={<span className="flex items-center gap-3"><span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft text-base font-bold text-brand-deeper">{initials(aluno.name)}</span>{aluno.name}</span>}
         subtitle={`${GOALS[aluno.goal] || "Sem objetivo definido"} · ${aluno.email}`}
-        actions={<button className="btn-danger" onClick={remove}><Trash2 size={15} />Remover</button>} />
+        actions={<><button className="btn-ghost" onClick={() => setEdit({ name: aluno.name, goal: aluno.goal || "", password: "" })}><Pencil size={15} />Editar</button><button className="btn-danger" onClick={remove}><Trash2 size={15} />Remover</button></>} />
 
       {alerts.length > 0 && (
         <div className="flex flex-wrap gap-2">
@@ -80,6 +95,32 @@ export default function AlunoPerfil() {
       )}
 
       {tab === "relatorio" && <ReportView alunoId={Number(id)} canEdit />}
+
+      <Modal open={!!edit} onClose={() => setEdit(null)} title="Editar aluno">
+        {edit && (
+          <form onSubmit={saveEdit} className="space-y-4">
+            <Field label="Nome">
+              <input className="input" value={edit.name} onChange={(e) => setEdit({ ...edit, name: e.target.value })} required minLength={2} maxLength={120} />
+            </Field>
+            <Field label="E-mail" hint="O e-mail de login não pode ser alterado.">
+              <input type="email" className="input bg-paper text-muted" value={aluno.email} disabled />
+            </Field>
+            <Field label="Objetivo">
+              <select className="input" value={edit.goal} onChange={(e) => setEdit({ ...edit, goal: e.target.value })}>
+                <option value="">Sem objetivo definido</option>
+                {Object.entries(GOALS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              </select>
+            </Field>
+            <Field label="Nova senha (opcional)" hint="Mínimo de 8 caracteres com letras e números. Ao alterar, encerra sessões ativas do aluno.">
+              <input type="password" className="input" value={edit.password} onChange={(e) => setEdit({ ...edit, password: e.target.value })} minLength={8} autoComplete="new-password" placeholder="Deixe vazio para manter a atual" />
+            </Field>
+            <div className="flex justify-end gap-2 border-t border-line pt-4">
+              <button type="button" className="btn-ghost" onClick={() => setEdit(null)}>Cancelar</button>
+              <button className="btn" disabled={saving}>{saving ? "Salvando..." : "Salvar alterações"}</button>
+            </div>
+          </form>
+        )}
+      </Modal>
     </>
   );
 }
