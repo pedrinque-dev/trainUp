@@ -1430,6 +1430,41 @@
                 }
             }
         },
+        "/api/v1/sessions/active": {
+            "get": {
+                "tags": [
+                    "Sessões de treino"
+                ],
+                "summary": "Active Session",
+                "description": "Retorna a sessão em andamento (finished_at nulo) mais recente do aluno, com ficha e séries já salvas.",
+                "operationId": "active_session_api_v1_sessions_active_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/ActiveSessionOut"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "title": "Response Active Session Api V1 Sessions Active Get"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "HTTPBearer": []
+                    }
+                ]
+            }
+        },
         "/api/v1/sessions/{session_id}/sets": {
             "post": {
                 "tags": [
@@ -2384,6 +2419,67 @@
     },
     "components": {
         "schemas": {
+            "ActiveSessionOut": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "title": "Id"
+                    },
+                    "workout_id": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Workout Id"
+                    },
+                    "started_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Started At"
+                    },
+                    "finished_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Finished At"
+                    },
+                    "workout": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/WorkoutOut"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "sets": {
+                        "items": {
+                            "$ref": "#/components/schemas/ProgressOut"
+                        },
+                        "type": "array",
+                        "title": "Sets",
+                        "default": []
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "id",
+                    "workout_id",
+                    "started_at"
+                ],
+                "title": "ActiveSessionOut"
+            },
             "CheckinIn": {
                 "properties": {
                     "schedule_id": {
