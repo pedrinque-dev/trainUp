@@ -95,3 +95,28 @@ def test_sessao_nao_aceita_ficha_de_outro_aluno(client):
     r = client.post(f"{API}/sessions", headers=a2["headers"], json={"workout_id": ficha["id"]})
     assert r.status_code == 404
     assert client.post(f"{API}/sessions", headers=a1["headers"], json={"workout_id": ficha["id"]}).status_code == 201
+
+
+def test_sessao_ativa_retoma_series_e_limpa_ao_finalizar(client):
+    p = make_personal(client)
+    a1, a2 = make_aluno(client, p, "a1@test.com"), make_aluno(client, p, "a2@test.com")
+    ex = _ex(client, p)
+    ficha = client.post(f"{API}/workouts", headers=p["headers"], json={
+        "name": "Treino A", "aluno_id": a1["user"]["id"],
+        "items": [{"exercise_id": ex, "sets": 3, "reps": 10, "target_load": 20}],
+    }).json()
+    assert client.get(f"{API}/sessions/active", headers=a1["headers"]).json() is None
+    assert client.get(f"{API}/sessions/active", headers=p["headers"]).status_code == 403
+
+    sid = client.post(f"{API}/sessions", headers=a1["headers"], json={"workout_id": ficha["id"]}).json()["id"]
+    client.post(f"{API}/sessions/{sid}/sets", headers=a1["headers"], json={"logs": [_serie(ex, 10, 22.5, 1)]})
+
+    ativa = client.get(f"{API}/sessions/active", headers=a1["headers"])
+    assert ativa.status_code == 200
+    body = ativa.json()
+    assert body["id"] == sid and body["workout"]["id"] == ficha["id"]
+    assert len(body["sets"]) == 1 and body["sets"][0]["load_kg"] == 22.5 and body["sets"][0]["set_number"] == 1
+    assert client.get(f"{API}/sessions/active", headers=a2["headers"]).json() is None
+
+    assert client.post(f"{API}/sessions/{sid}/finish", headers=a1["headers"]).status_code == 200
+    assert client.get(f"{API}/sessions/active", headers=a1["headers"]).json() is None

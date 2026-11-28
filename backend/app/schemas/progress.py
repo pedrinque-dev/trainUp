@@ -3,6 +3,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.schemas.workout import WorkoutOut
+
 
 class SetIn(BaseModel):
     exercise_id: int
@@ -38,6 +40,11 @@ class SessionOut(BaseModel):
     workout_id: int | None
     started_at: datetime
     finished_at: datetime | None = None
+
+
+class ActiveSessionOut(SessionOut):
+    workout: WorkoutOut | None = None
+    sets: list[ProgressOut] = []
 
 
 class CheckinIn(BaseModel):

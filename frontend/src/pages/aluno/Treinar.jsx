@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, Dumbbell, Minus, Plus, SkipForward, Timer, Trophy } from "lucide-react";
 import { useToast } from "../../components/Toast";
@@ -6,6 +6,21 @@ import { Badge, Card, EmptyState, ErrorState, PageHeader, ProgressBar, SkeletonL
 import { num, todayISO, weekdayIndex } from "../../lib/format";
 import { useFetch } from "../../lib/hooks";
 import api, { errMsg } from "../../services/api";
+
+function restoreSets(w, savedSets = []) {
+  const next = {};
+  for (const log of savedSets) {
+    const n = log.set_number - 1;
+    const item = w.items.find(
+      (i) => i.exercise.id === log.exercise_id && n >= 0 && n < i.sets && !next[`${i.id}-${n}`]?.done
+    );
+    if (item) next[`${item.id}-${n}`] = { reps: String(log.reps), load: String(log.load_kg), done: true };
+  }
+  const nextIdx = w.items.findIndex((i) =>
+    Array.from({ length: i.sets }, (_, k) => !next[`${i.id}-${k}`]?.done).some(Boolean)
+  );
+  return { next, nextIdx: nextIdx === -1 ? Math.max(0, w.items.length - 1) : nextIdx };
+}
 
 function Stepper({ label, value, onChange, step = 1, min = 0, unit }) {
   const n = Number(value) || 0;
@@ -35,8 +50,30 @@ export default function Treinar() {
   const [rest, setRest] = useState({ enabled: true, seconds: 60, left: 0 });
   const [busy, setBusy] = useState(false);
   const [summary, setSummary] = useState(null);
+  const [resumed, setResumed] = useState(false);
+  const restoredId = useRef(null);
 
-  const { data: workouts, loading, error, reload } = useFetch(async () => (await api.get(`/workouts/today?weekday=${weekdayIndex(todayISO())}`)).data, []);
+  const { data, loading, error, reload } = useFetch(async () => {
+    const [w, active] = await Promise.all([
+      api.get(`/workouts/today?weekday=${weekdayIndex(todayISO())}`),
+      api.get("/sessions/active"),
+    ]);
+    return { workouts: w.data, active: active.data };
+  }, []);
+  const workouts = data?.workouts;
+
+  useEffect(() => {
+    const active = data?.active;
+    if (!active || !active.workout || stage !== "select" || restoredId.current === active.id) return;
+    restoredId.current = active.id;
+    const { next, nextIdx } = restoreSets(active.workout, active.sets);
+    setWorkout(active.workout);
+    setSessionId(active.id);
+    setSets(next);
+    setIdx(nextIdx);
+    setResumed(true);
+    setStage("run");
+  }, [data, stage]);
 
   useEffect(() => {
     if (rest.left <= 0) return undefined;
@@ -54,8 +91,17 @@ export default function Treinar() {
   async function start(w) {
     setBusy(true);
     try {
-      const { data } = await api.post("/sessions", { workout_id: w.id });
-      setWorkout(w); setSessionId(data.id); setIdx(0); setSets({}); setStage("run");
+      const { data: sess } = await api.post("/sessions", { workout_id: w.id });
+      restoredId.current = sess.id;
+      setWorkout(w); setSessionId(sess.id); setIdx(0); setSets({}); setResumed(false); setStage("run");
+    } catch (e) { toast(errMsg(e), "error"); } finally { setBusy(false); }
+  }
+
+  async function finishById(id) {
+    setBusy(true);
+    try {
+      const { data: res } = await api.post(`/sessions/${id}/finish`);
+      setSummary(res); setRest((r) => ({ ...r, left: 0 })); setStage("summary");
     } catch (e) { toast(errMsg(e), "error"); } finally { setBusy(false); }
   }
 
@@ -92,6 +138,15 @@ export default function Treinar() {
         <PageHeader title="Treinar" subtitle="Escolha a ficha de hoje para começar." />
         {error && <ErrorState message={error} onRetry={reload} />}
         {loading && !workouts && <SkeletonList rows={2} />}
+        {data?.active && !data.active.workout && (
+          <Card className="flex flex-wrap items-center justify-between gap-3 border-brand bg-brand-soft/40">
+            <div>
+              <p className="font-bold">Sessão livre em andamento</p>
+              <p className="text-sm text-muted">{data.active.sets?.length || 0} série(s) registrada(s).</p>
+            </div>
+            <button className="btn" onClick={() => finishById(data.active.id)} disabled={busy}>Finalizar sessão</button>
+          </Card>
+        )}
         {workouts?.length === 0 && <EmptyState icon={Dumbbell} title="Sem treino para hoje" text="Seu personal ainda não montou uma ficha para você." action={<Link to="/aluno" className="btn-ghost">Voltar ao início</Link>} />}
         <div className="grid gap-3 md:grid-cols-2">
           {workouts?.map((w) => (
@@ -141,6 +196,11 @@ export default function Treinar() {
   const lastItem = idx === items.length - 1;
   return (
     <div className="mx-auto max-w-xl space-y-4">
+      {resumed && (
+        <p className="rounded-xl bg-brand-soft px-3.5 py-2 text-xs font-semibold text-brand-deeper" role="status">
+          Sessão em andamento retomada · suas séries concluídas foram preservadas.
+        </p>
+      )}
       <div className="space-y-2">
         <div className="flex items-center justify-between text-sm"><span className="font-semibold">{workout.name}</span><span className="text-muted">{doneSets}/{totalSets} séries</span></div>
         <ProgressBar value={doneSets} max={totalSets} />
@@ -205,7 +265,7 @@ export default function Treinar() {
             {[30, 45, 60, 90, 120].map((s) => <option key={s} value={s}>{s}s</option>)}
           </select>
         )}
-        {!lastItem && doneSets > 0 && <button className="font-semibold text-brand-deeper underline" onClick={finish}>Encerrar treino agora</button>}
+        {!lastItem && <button className="font-semibold text-brand-deeper underline" onClick={finish} disabled={busy}>Encerrar treino agora</button>}
       </div>
     </div>
   );

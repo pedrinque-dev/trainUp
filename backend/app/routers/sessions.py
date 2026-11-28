@@ -5,7 +5,7 @@ from app.core.security import get_current_user, require_aluno, resolve_aluno
 from app.core.tz import now_utc
 from app.database import get_db
 from app.models import Exercise, Progress, User, Workout, WorkoutSession
-from app.schemas.progress import SessionOut, SessionStartIn, SetBatch
+from app.schemas.progress import ActiveSessionOut, SessionOut, SessionStartIn, SetBatch
 from app.services.sessions import session_summary
 
 router = APIRouter(prefix="/sessions", tags=["Sessões de treino"])
@@ -29,6 +29,25 @@ def start_session(data: SessionStartIn, db: Session = Depends(get_db), me: User 
     db.commit()
     db.refresh(s)
     return s
+
+
+@router.get("/active", response_model=ActiveSessionOut | None)
+def active_session(db: Session = Depends(get_db), me: User = Depends(require_aluno)):
+    """Retorna a sessão em andamento (finished_at nulo) mais recente do aluno, com ficha e séries já salvas."""
+    s = (
+        db.query(WorkoutSession)
+        .filter(WorkoutSession.aluno_id == me.id, WorkoutSession.finished_at.is_(None))
+        .order_by(WorkoutSession.started_at.desc(), WorkoutSession.id.desc())
+        .first()
+    )
+    if not s:
+        return None
+    workout = db.get(Workout, s.workout_id) if s.workout_id else None
+    sets = db.query(Progress).filter(Progress.session_id == s.id).order_by(Progress.id).all()
+    return ActiveSessionOut(
+        id=s.id, workout_id=s.workout_id, started_at=s.started_at, finished_at=s.finished_at,
+        workout=workout, sets=sets,
+    )
 
 
 @router.post("/{session_id}/sets", status_code=201)
