@@ -29,10 +29,15 @@ def list_exercises(db: Session = Depends(get_db), me: User = Depends(get_current
     return _visible(db, me).order_by(Exercise.muscle_group, Exercise.name).all()
 
 
+def _check_duplicate_name(db: Session, me: User, name: str, exclude_id: int | None = None) -> None:
+    norm = name.strip().lower()
+    if any(e.id != exclude_id and e.name.strip().lower() == norm for e in _visible(db, me).all()):
+        raise HTTPException(400, "Já existe um exercício com esse nome na sua biblioteca")
+
+
 @router.post("/exercises", response_model=ExerciseOut, status_code=201)
 def create_exercise(data: ExerciseIn, db: Session = Depends(get_db), me: User = Depends(require_personal)):
-    if any(e.name.lower() == data.name.strip().lower() for e in _visible(db, me).all()):
-        raise HTTPException(400, "Já existe um exercício com esse nome na sua biblioteca")
+    _check_duplicate_name(db, me, data.name)
     ex = Exercise(**data.model_dump(), owner_id=me.id)
     db.add(ex)
     db.commit()
@@ -54,6 +59,7 @@ def _own_exercise(db: Session, me: User, ex_id: int) -> Exercise:
 @router.put("/exercises/{ex_id}", response_model=ExerciseOut)
 def update_exercise(ex_id: int, data: ExerciseIn, db: Session = Depends(get_db), me: User = Depends(require_personal)):
     ex = _own_exercise(db, me, ex_id)
+    _check_duplicate_name(db, me, data.name, exclude_id=ex.id)
     for k, v in data.model_dump().items():
         setattr(ex, k, v)
     db.commit()

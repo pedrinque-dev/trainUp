@@ -81,6 +81,26 @@ def test_biblioteca_propria_de_exercicios(client):  # RF08 (A1, A4)
     assert client.delete(f"{API}/exercises/{ex.json()['id']}", headers=p["headers"]).status_code == 409  # em uso
 
 
+def test_editar_exercicio_revalida_nome_duplicado(client):  # RF08 / RN11 (TD04)
+    p = make_personal(client)
+    ex1 = client.post(f"{API}/exercises", headers=p["headers"], json={"name": "Remada Especial", "muscle_group": "Costas"}).json()
+    client.post(f"{API}/exercises", headers=p["headers"], json={"name": "Puxada Especial", "muscle_group": "Costas"})
+    # manter o próprio nome ao editar outros campos é permitido
+    ok = client.put(f"{API}/exercises/{ex1['id']}", headers=p["headers"],
+                    json={"name": "Remada Especial", "muscle_group": "Costas", "description": "atualizada"})
+    assert ok.status_code == 200 and ok.json()["description"] == "atualizada"
+    # colisão com outro exercício próprio (case-insensitive e com espaços)
+    assert client.put(f"{API}/exercises/{ex1['id']}", headers=p["headers"],
+                      json={"name": "  puxada especial  ", "muscle_group": "Costas"}).status_code == 400
+    # colisão com o catálogo base
+    assert client.put(f"{API}/exercises/{ex1['id']}", headers=p["headers"],
+                      json={"name": "supino reto", "muscle_group": "Peito"}).status_code == 400
+    # novo nome único é aceito
+    ok2 = client.put(f"{API}/exercises/{ex1['id']}", headers=p["headers"],
+                     json={"name": "Remada Unilateral Especial", "muscle_group": "Costas"})
+    assert ok2.status_code == 200 and ok2.json()["name"] == "Remada Unilateral Especial"
+
+
 def test_dicas_por_objetivo_com_aviso(client):  # RF15, RN14
     p = make_personal(client)
     a = make_aluno(client, p)
