@@ -22,6 +22,22 @@ def test_troca_de_senha_derruba_sessoes_antigas(client, caplog):
     assert login(client, "p1@test.com", "NovaSenha123")["user"]["email"] == "p1@test.com"
 
 
+def test_troca_de_senha_por_put_users_revoga_token_antigo(client):
+    p = make_personal(client)
+    a = make_aluno(client, p)
+    uid = a["user"]["id"]
+    # próprio usuário altera a senha: token anterior passa a retornar 401
+    assert client.put(f"{API}/users/{uid}", headers=a["headers"], json={"password": "NovaSenha1"}).status_code == 200
+    assert client.get(f"{API}/auth/me", headers=a["headers"]).status_code == 401
+    a_novo = login(client, "a1@test.com", "NovaSenha1")
+    assert client.get(f"{API}/auth/me", headers=a_novo["headers"]).status_code == 200
+    # personal altera a senha do aluno: revoga token do aluno sem derrubar o do personal
+    assert client.put(f"{API}/users/{uid}", headers=p["headers"], json={"password": "NovaSenha2"}).status_code == 200
+    assert client.get(f"{API}/auth/me", headers=a_novo["headers"]).status_code == 401
+    assert client.get(f"{API}/auth/me", headers=p["headers"]).status_code == 200
+    assert login(client, "a1@test.com", "NovaSenha2")["user"]["id"] == uid
+
+
 def test_rate_limit_por_email_ignora_ip_forjado(client, monkeypatch):
     from app.core.config import settings
     monkeypatch.setattr(settings, "TRUST_PROXY_HEADERS", True)

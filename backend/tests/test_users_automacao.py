@@ -23,8 +23,10 @@ def test_atualizar_usuario_nome_objetivo_e_senha(client):
     assert r.status_code == 200 and r.json()["name"] == "Novo Nome" and r.json()["goal"] == "emagrecimento"
     assert client.put(f"{API}/users/{uid}", headers=a["headers"], json={"password": "fraca"}).status_code == 422
     assert client.put(f"{API}/users/{uid}", headers=a["headers"], json={"password": "Outra1234"}).status_code == 200
-    assert login(client, "a1@test.com", "Outra1234")["user"]["id"] == uid
-    assert client.put(f"{API}/users/{uid}", headers=a["headers"], json={"name": "X"}).status_code == 422  # nome curto
+    assert client.get(f"{API}/auth/me", headers=a["headers"]).status_code == 401
+    novo = login(client, "a1@test.com", "Outra1234")
+    assert novo["user"]["id"] == uid
+    assert client.put(f"{API}/users/{uid}", headers=novo["headers"], json={"name": "X"}).status_code == 422  # nome curto
 
 
 def test_personal_nao_altera_objetivo_de_si_mesmo(client):

@@ -46,6 +46,7 @@ def update_user(user_id: int, data: UserUpdate, db: Session = Depends(get_db), m
         target.goal = data.goal
     if data.password:
         target.hashed_password = hash_password(data.password)
+        target.token_version = (target.token_version or 0) + 1
     db.commit()
     db.refresh(target)
     return target
