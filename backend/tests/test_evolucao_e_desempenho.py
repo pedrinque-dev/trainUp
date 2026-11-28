@@ -83,4 +83,4 @@ def test_rnf08_ciclo_da_catraca_dentro_de_1_segundo(client):
         assert ciclos and all(c["cycle_ms"] < 1000 for c in ciclos), cenario
 
     logs = client.get(f"{API}/automacao/logs?limit=200", headers=p["headers"]).json()
-    assert any(l["cycle_ms"] is not None for l in logs)
+    assert any(item["cycle_ms"] is not None for item in logs)

@@ -39,7 +39,7 @@ def get_current_user(
         user = db.get(User, int(data["sub"]))
         tv = int(data.get("tv", 0))
     except (JWTError, KeyError, ValueError, TypeError):
-        raise err
+        raise err from None
     if not user or tv != (user.token_version or 0):
         raise err  # usuário removido ou token revogado (logout / troca de senha)
     return user

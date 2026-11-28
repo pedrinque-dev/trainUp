@@ -1,4 +1,4 @@
-import { Children, cloneElement, createContext, useContext, useEffect, useId, useRef } from "react";
+import { Children, cloneElement, useEffect, useId, useRef } from "react";
 import { X } from "lucide-react";
 
 export function Card({ className = "", children, ...rest }) {

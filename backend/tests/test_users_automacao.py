@@ -83,13 +83,13 @@ def test_logs_filtros_e_privacidade(client):
     assert chk(a, ok)["granted"] and not chk(b, tarde)["granted"]
     logs = lambda who, **q: client.get(f"{API}/automacao/logs", headers=who["headers"], params=q).json()
     assert len(logs(p)) >= 2
-    assert all(l["granted"] for l in logs(p, result="permitido"))
-    assert all(not l["granted"] for l in logs(p, result="negado")) and logs(p, result="negado")
+    assert all(item["granted"] for item in logs(p, result="permitido"))
+    assert all(not item["granted"] for item in logs(p, result="negado")) and logs(p, result="negado")
     assert logs(p, day=date.today().isoformat()) or logs(p, day=date.today().isoformat()) == []  # filtro aceito
     assert logs(p, day="2000-01-01") == []
     # o aluno só vê os próprios eventos e não vê o campo de detalhe técnico
     meus = logs(a)
-    assert meus and {l["aluno_id"] for l in meus} == {a["user"]["id"]} and all(l["detail"] == "" for l in meus)
+    assert meus and {item["aluno_id"] for item in meus} == {a["user"]["id"]} and all(item["detail"] == "" for item in meus)
 
 
 def test_reset_fora_de_bloqueio_e_aluno_sem_permissao(client):

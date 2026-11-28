@@ -25,9 +25,9 @@ def personal_overview(db: Session = Depends(get_db), me: User = Depends(require_
         Schedule.status != CANCELADO,
     ).order_by(Schedule.start_time).all()
     now = now_utc()
-    upcoming = [s for s in db.query(Schedule).filter(
+    upcoming = list(db.query(Schedule).filter(
         Schedule.personal_id == me.id, Schedule.status.in_([AGENDADO, CHECKIN]), Schedule.start_time >= now - timedelta(hours=1)
-    ).order_by(Schedule.start_time).limit(6)]
+    ).order_by(Schedule.start_time).limit(6))
     alerts = [a for al in alunos for a in analytics.stagnation(db, al, settings.STAGNATION_N)]
     pending = db.query(LinkRequest).filter(LinkRequest.personal_id == me.id, LinkRequest.status == PENDENTE).count()
     return {

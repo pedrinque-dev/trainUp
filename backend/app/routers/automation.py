@@ -78,7 +78,7 @@ def passagem(data: TurnstileRef, db: Session = Depends(get_db), me: User = Depen
     try:
         return svc.confirm_passage(db, t, me.id if me.role == ROLE_PERSONAL else None)
     except InvalidTransition as e:
-        raise HTTPException(409, f"Sem passagem pendente ({e})")
+        raise HTTPException(409, f"Sem passagem pendente ({e})") from e
 
 
 @router.post("/reset")
@@ -87,7 +87,7 @@ def reset(data: TurnstileRef, db: Session = Depends(get_db), me: User = Depends(
     try:
         return svc.reset(db, t, me.id)
     except InvalidTransition as e:
-        raise HTTPException(409, str(e))
+        raise HTTPException(409, str(e)) from e
 
 
 @router.get("/logs")
@@ -111,9 +111,9 @@ def logs(turnstile_id: int | None = None, result: str | None = None, event: str 
         lo, hi = day_bounds_utc(day)
         q = q.filter(AccessLog.created_at >= lo, AccessLog.created_at < hi)
     return [
-        {"id": l.id, "turnstile_id": l.turnstile_id, "aluno_id": l.aluno_id, "aluno_name": l.aluno_name,
-         "schedule_id": l.schedule_id, "event": l.event, "granted": l.granted, "reason": l.reason,
-         "scenario": l.scenario, "simulated": l.simulated, "cycle_ms": l.cycle_ms,
-         "detail": l.detail if me.role == ROLE_PERSONAL else "", "created_at": l.created_at}
-        for l in q.order_by(AccessLog.id.desc()).limit(min(limit, 200)).all()
+        {"id": log.id, "turnstile_id": log.turnstile_id, "aluno_id": log.aluno_id, "aluno_name": log.aluno_name,
+         "schedule_id": log.schedule_id, "event": log.event, "granted": log.granted, "reason": log.reason,
+         "scenario": log.scenario, "simulated": log.simulated, "cycle_ms": log.cycle_ms,
+         "detail": log.detail if me.role == ROLE_PERSONAL else "", "created_at": log.created_at}
+        for log in q.order_by(AccessLog.id.desc()).limit(min(limit, 200)).all()
     ]

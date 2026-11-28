@@ -15,7 +15,7 @@ BACKEND = Path(__file__).resolve().parent.parent
 def _importar_config(**env):
     base = {k: v for k, v in os.environ.items() if k not in ("SECRET_KEY", "APP_ENV")}
     base.update(env, DATABASE_URL="sqlite:///./test_trainup.db")
-    return subprocess.run([sys.executable, "-c", "import app.core.config"], cwd=BACKEND, env=base,
+    return subprocess.run([sys.executable, "-c", "import app.core.config"], check=False, cwd=BACKEND, env=base,
                           capture_output=True, text=True)
 
 

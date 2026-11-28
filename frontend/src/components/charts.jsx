@@ -38,7 +38,6 @@ export function LoadChart({ points, height = 260 }) {
 }
 
 /** Volume semanal. data: [{week:"YYYY-MM-DD", volume}] */
-/** Volume semanal. data: [{week:"YYYY-MM-DD", volume}] */
 export function VolumeChart({ data, height = 220 }) {
   return (
     <div style={{ height }} role="img" aria-label="Gráfico de volume semanal de treino">

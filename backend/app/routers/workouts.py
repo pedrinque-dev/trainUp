@@ -75,7 +75,7 @@ def delete_exercise(ex_id: int, db: Session = Depends(get_db), me: User = Depend
         db.commit()
     except IntegrityError:
         db.rollback()
-        raise HTTPException(409, "Exercício em uso por fichas ou históricos")
+        raise HTTPException(409, "Exercício em uso por fichas ou históricos") from None
 
 
 # ---------- Fichas de treino ----------

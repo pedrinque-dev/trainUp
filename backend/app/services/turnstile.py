@@ -126,7 +126,6 @@ def _validate(cred_aluno: User | None, b: Booking | None, now: datetime) -> tupl
         return "credencial não reconhecida", None
     if b is None:
         return "sem agendamento para este aluno", None
-    window = None
     opens = b.start - timedelta(minutes=settings.CHECKIN_EARLY_MIN)
     closes = b.start + timedelta(minutes=b.duration)
     window = f"janela de acesso: {fmt_local(opens, '%d/%m %H:%M')} até {fmt_local(closes, '%d/%m %H:%M')}"
@@ -159,7 +158,7 @@ def run_cycle(db: Session, t: Turnstile, cred_aluno: User | None, booking: Booki
 
     if t.state == BLOQUEIO:
         reason = "catraca em BLOQUEIO (aguardando rearme do supervisor)"
-        step("CLP", f"estado BLOQUEIO: leitura ignorada, sirene Q0.4 ligada")
+        step("CLP", "estado BLOQUEIO: leitura ignorada, sirene Q0.4 ligada")
     else:
         if t.state in (LIBERADA, AGUARDANDO):
             fsm.go(TRAVADA, "novo ciclo encerra a espera anterior")
@@ -247,7 +246,7 @@ def simulate(db: Session, t: Turnstile, scenario: str, aluno: User, personal_id:
     """Cenários de teste sem depender de dados preparados."""
     now = now_utc()
     label = f"aluno#{aluno.id} ({aluno.name})"
-    kw = dict(scenario=scenario, simulated=True, acting_personal_id=personal_id)
+    kw = {"scenario": scenario, "simulated": True, "acting_personal_id": personal_id}
     valid = lambda: Booking(start=now, duration=60, status=AGENDADO, simulated=True)
 
     if scenario == "invalida":
