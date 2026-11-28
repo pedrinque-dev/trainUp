@@ -47,6 +47,21 @@ def test_ficha_de_treino_crud_e_ficha_do_dia(client):  # RF09, RF10
         "name": "X", "aluno_id": a["user"]["id"], "items": [{"exercise_id": ex}]}).status_code == 403
 
 
+def test_ficha_do_dia_sem_weekday_usa_fuso_local(client, monkeypatch):  # RF10 / RN15 (TD05)
+    from datetime import datetime, timezone
+    from app.core import tz
+    # 2026-11-24 01:30 UTC é terça-feira em UTC, mas segunda-feira 22:30 em America/Sao_Paulo
+    monkeypatch.setattr(tz, "now_utc", lambda: datetime(2026, 11, 24, 1, 30, tzinfo=timezone.utc))
+    p = make_personal(client)
+    a = make_aluno(client, p)
+    ex = _exercise(client, p)
+    segunda = _ficha(client, p, a, ex, weekday=0)
+    _ficha(client, p, a, ex, weekday=1)
+    r = client.get(f"{API}/workouts/today", headers=a["headers"])
+    assert r.status_code == 200
+    assert [w["id"] for w in r.json()] == [segunda["id"]]
+
+
 def test_ficha_so_para_aluno_vinculado(client):  # RF09 (A1), RN02
     p1, p2 = make_personal(client, "p1@test.com"), make_personal(client, "p2@test.com")
     a2 = make_aluno(client, p2, "a2@test.com")

@@ -1,11 +1,10 @@
-from datetime import datetime, timezone
-
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import or_
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.security import get_current_user, require_personal, resolve_aluno
+from app.core.tz import today_local
 from app.database import get_db
 from app.models import Exercise, User, Workout, WorkoutItem
 from app.models.user import ROLE_PERSONAL
@@ -115,7 +114,7 @@ def list_workouts(aluno_id: int | None = None, db: Session = Depends(get_db), me
 @router.get("/workouts/today", response_model=list[WorkoutOut])
 def workouts_today(weekday: int | None = None, db: Session = Depends(get_db), me: User = Depends(get_current_user)):
     """Treino do dia (weekday 0=segunda). Ficha sem dia definido vale para qualquer dia."""
-    wd = weekday if weekday is not None else datetime.now(timezone.utc).weekday()
+    wd = weekday if weekday is not None else today_local().weekday()
     ws = db.query(Workout).filter(Workout.aluno_id == me.id).order_by(Workout.id).all()
     return [w for w in ws if w.weekday == wd] or [w for w in ws if w.weekday is None]
 
