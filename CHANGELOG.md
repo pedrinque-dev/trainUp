@@ -2,16 +2,35 @@
 
 Registro das mudanças de escopo, decisões e correções do projeto, por Sprint.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
-Detalhamento e justificativas: ERS v2.2, seção 6.
+Detalhamento e justificativas da Sprint 2: ERS v2.2, seção 6.
 
 ---
 
-## [Sprint 3] — 09/11 a 30/11/2026 (planejada)
+## [1.0.0] — Sprint 3 (09/11 a 30/11/2026)
 
-### Previsto
-- Conclusão das funcionalidades obrigatórias e testes finais.
-- Manual de instalação, README completo e matriz de rastreabilidade final.
-- ERS final, backlog final e preparação da Mostra de Projetos.
+Estabilização final do MVP, resolução dos débitos técnicos prioritários (`TD01`–`TD05`), validação em ambiente limpo com Docker + PostgreSQL 16 e entrega completa da documentação operacional e de testes (consolidado em 28/11/2026).
+
+### Adicionado
+- **Retomada de sessão de treino em andamento (`TD01`):** novo endpoint `GET /api/v1/sessions/active` (schema `ActiveSessionOut`) e restauração automática da sessão aberta e das séries concluídas em `frontend/src/pages/aluno/Treinar.jsx` ao recarregar a página, com aviso visual e testes (`test_progress_sessions.py` e `Treinar.test.jsx`).
+- **Edição de aluno pelo Personal (`TD02`):** botão e modal **Editar** no perfil do aluno (`frontend/src/pages/personal/AlunoPerfil.jsx`) integrado a `PUT /api/v1/users/{id}` para atualizar nome, objetivo e senha opcional, acompanhado de `AlunoPerfil.test.jsx`.
+- **Manual de instalação e implantação:** [`docs/MANUAL_INSTALACAO.md`](./docs/MANUAL_INSTALACAO.md) (execução local em até 5 comandos, diagrama Mermaid, tabela das 8 variáveis do `.env.example`, passo a passo AWS EC2 Amazon Linux com `code-server` na porta `80` e aplicação na porta `81`, roteiro de demonstração e solução de problemas) e [`docs/evidencias/nuvem/README.md`](./docs/evidencias/nuvem/README.md).
+- **Documentação e validação do banco de dados:** [`docs/BANCO_DE_DADOS.md`](./docs/BANCO_DE_DADOS.md) (dicionário completo das 11 tabelas gerado dos modelos, regras na API, criação, reset e backup/restauração `pg_dump`) e evidência de migrations/seed idempotente em PostgreSQL 16 vazio ([`docs/evidencias/banco-de-dados.md`](./docs/evidencias/banco-de-dados.md)).
+- **Relatório final de testes e evidência de instalação limpa:** [`docs/RELATORIO_TESTES.md`](./docs/RELATORIO_TESTES.md) (rastreabilidade `CT001`–`CT051`, medições RNF03/RNF08 em PostgreSQL 16, checklists manuais e limitações) e [`docs/evidencias/instalacao.md`](./docs/evidencias/instalacao.md).
+- **Cobertura ampliada:** 65 testes de back-end (**95,71%** de cobertura; 0 falhas) e 69 testes de front-end em 10 arquivos (**98,08%** statements; 0 falhas), com build Vite e linter Ruff aprovados.
+
+### Alterado
+- Especificação OpenAPI reexportada em [`docs/api/openapi.json`](./docs/api/openapi.json) (40 rotas, incluindo `GET /api/v1/sessions/active`).
+- [`README.md`](./README.md) e [`docs/BACKLOG.md`](./docs/BACKLOG.md) atualizados para a entrega final `Sprint 3 / v1.0.0`, consolidando itens concluídos, retirados (com justificativas) e evoluções futuras.
+- Evidências em `docs/evidencias/` atualizadas com resultados reais de 28/11/2026 (mantendo histórico comparativo de 24/10/2026).
+- Documentação da AWS EC2 padronizada conforme configuração confirmada pela equipe na Sprint 3: `code-server` na porta `80` e aplicação TrainUp na porta `81` (o padrão local do `docker-compose.yml` permanece `80:80`).
+- `.gitignore` reforçado para cobrir variações `.env.*` (preservando `.env.example`), bancos `*.sqlite`/`*.sqlite3` e arquivos `*.dump`.
+
+### Corrigido / Segurança
+- **Revogação de JWT ao trocar senha (`TD03`):** `PUT /api/v1/users/{id}` passou a incrementar `token_version` quando a senha é alterada, invalidando imediatamente tokens antigos (`401`) com teste dedicado em `test_security.py`.
+- **Fuso horário na ficha do dia (`TD05`):** `GET /api/v1/workouts/today` sem parâmetro `weekday` passou a utilizar `today_local().weekday()` (`America/Sao_Paulo`) no lugar de UTC, com teste de virada de dia em `test_complementares.py`.
+- **Duplicidade ao editar exercício (`TD04`):** `PUT /api/v1/exercises/{id}` passou a aplicar a mesma validação de nome duplicado da criação (contra catálogo base e biblioteca própria), com teste em `test_complementares.py`.
+- **Foco do componente `Modal`:** corrigida perda de foco ao digitar em inputs dentro de modais no front-end (`frontend/src/components/ui.jsx`), mantendo o efeito de foco vinculado apenas à abertura do modal.
+- **Higiene de código e lint:** removidos imports não usados no front-end e corrigidos avisos do Ruff no back-end (encadeamento de exceções `B904`, código morto e formatação).
 
 ---
 
