@@ -327,6 +327,7 @@ O workflow [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) executa em p
 | Backlog do Produto (Concluídos, Retirados e Futuros) | [`docs/BACKLOG.md`](./docs/BACKLOG.md) |
 | Registro de Mudanças e Decisões (Changelog) | [`CHANGELOG.md`](./CHANGELOG.md) |
 | Atas de Reunião da Equipe | [`docs/ATAS.md`](./docs/ATAS.md) |
+| Evidências de Participação Individual | [`docs/PARTICIPACAO_INDIVIDUAL.pdf`](./docs/PARTICIPACAO_INDIVIDUAL.pdf) |
 | Especificação de Requisitos de Software (ERS v3.0) | [`docs/TrainUp_ERS_v3_0.pdf`](./docs/TrainUp_ERS_v3_0.pdf) |
 | ERS v2.2 (Sprint 2 — histórico) | [`docs/historico/TrainUp_ERS_v2_2.pdf`](./docs/historico/TrainUp_ERS_v2_2.pdf) |
 | ERS v1.0 (Sprint 1 — histórico) | [`docs/historico/TrainUp_ERS_v1_0.pdf`](./docs/historico/TrainUp_ERS_v1_0.pdf) |
@@ -368,6 +369,7 @@ trainUp/
 │   ├── MATRIZ_RASTREABILIDADE_UCS.md # integração das unidades curriculares
 │   ├── BACKLOG.md            # concluídos, retirados e evolução futura
 │   ├── ATAS.md               # atas de reunião da equipe
+│   ├── PARTICIPACAO_INDIVIDUAL.pdf # evidências de participação individual
 │   ├── TrainUp_ERS_v3_0.pdf  # especificação de requisitos (v3.0)
 │   ├── historico/            # versões anteriores da ERS (v1.0 e v2.2)
 │   ├── api/                  # Swagger: prints e openapi.json (40 rotas)

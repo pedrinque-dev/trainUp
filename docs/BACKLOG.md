@@ -91,7 +91,7 @@ Backlog final da entrega **Sprint 3 / v1.0.0**. Situação atualizada em **28/11
 | S3-05 | Matriz de rastreabilidade final por Unidade Curricular (`docs/MATRIZ_RASTREABILIDADE_UCS.md`) | Alta | ✅ | Consolidada com evidências reais e lacunas transparentes em 28/11/2026 |
 | S3-06 | Atualização da ERS (v2.2 → v3.0: `docs/TrainUp_ERS_v3_0.pdf`) e revisão de diagramas | Alta | ✅ | ERS v3.0 entregue em `docs/` e v2.2 arquivada em `docs/historico/`; PNGs `01_casos_de_uso.png` e `05_seq_sessao_treino.png` ainda preservam arte da Sprint 2 |
 | S3-08 | Validação na EC2 (`docs/evidencias/nuvem/`), testes manuais de usabilidade/responsividade, vídeo de contingência e apresentação na Mostra de Projetos (07 a 11/12/2026) | Alta | ⏳ | Checklists prontos em `docs/RELATORIO_TESTES.md` e `docs/evidencias/nuvem/README.md` |
-| S3-09 | Evidências de participação individual | Alta | ⏳ | Registro individual de cada integrante para entrega final |
+| S3-09 | Evidências de participação individual (`docs/PARTICIPACAO_INDIVIDUAL.pdf`) | Alta | ✅ | Consolidado com os controles de entregáveis das Sprints 1 a 3 e colaboradores do GitHub |
 
 ---
 
